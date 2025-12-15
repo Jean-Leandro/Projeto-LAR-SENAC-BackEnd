@@ -1,0 +1,36 @@
+import * as bcrypt from 'bcrypt';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Institution } from '../institution/entities/institution.entity';
+
+@Entity('queroajudar')
+export class QueroAjudar {
+  @PrimaryColumn()
+  ID: string;
+
+  @Column({ length: 255 })
+  NAME: string;
+
+  @Column({ length: 255 })
+  TELEFONE: string;
+
+  @Column({ length: 255 })
+  EMAIL: string;
+
+  @Column({ length: 255 })
+  VALOR: string;
+
+  // @Column({length: 255})
+  // INSTITUICAO: string;
+
+  @Column({ length: 255 })
+  CIDADE: string;
+
+  @Column({ length: 255 })
+  ESTADO: string;
+
+  @ManyToOne(() => Institution, (instituicao) => instituicao.QueroAjudar, {
+    onDelete: 'SET NULL',
+  })
+  @JoinColumn({ name: 'INSTITUTION_ID' }) // FK no banco
+  Institution: Institution;
+}
